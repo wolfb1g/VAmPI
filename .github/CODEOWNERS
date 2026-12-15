@@ -1,0 +1,3 @@
+# Exige revisao de AppSec para alterar a esteira ou as regras de aprovacao
+/.github/workflows/ @wolfb1g
+/.github/CODEOWNERS @wolfb1g

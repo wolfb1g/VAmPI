@@ -96,3 +96,12 @@ If you would like to alter the timeout of the token created after login or if yo
 
  [Picture from freepik - www.freepik.com](https://www.freepik.com/vectors/party)
 
+
+## Lab DevSecOps, AppSec & AWS — Progresso (`wolfb1g/VAmPI`)
+
+### Fase 0 — Fundação Git, Governança e Threat Model Curto
+- **Execução local segura:** container Docker publicado apenas em `127.0.0.1:5000`, evitando exposição do app vulnerável na rede local.
+- **Branch Protection (`master`):** Pull Request obrigatório, *force push* bloqueado e *admin bypass* desabilitado (validado na prática com rejeição `GH006` no push direto).
+- **Governança da esteira (`.github/CODEOWNERS`):** protege `/.github/workflows/` e o próprio `/.github/CODEOWNERS`.
+- **Threat Model curto (`/docs/threat-model-v1.md`):** 5 ameaças iniciais mapeadas sobre os endpoints do `openapi3.yml` (OWASP API Top 10).
+- **Nota de repositório solo:** em produção a regra exige `>= 1` aprovação de *Code Owner*; após validar o bloqueio (`Review required`), o número de aprovações foi ajustado para `0` mantendo PR obrigatório e *status checks*.
