@@ -1,0 +1,32 @@
+name: Security CI
+
+on:
+  pull_request:
+    branches: [ "master" ]
+
+# Menor privilegio no GITHUB_TOKEN (OWASP CI/CD)
+permissions:
+  contents: read
+
+# Cancela execucoes antigas se voce der novo push no mesmo PR (FinOps / DevEx)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: Gitleaks Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # fetch-depth: 0 baixa o historico completo para o Gitleaks auditar todos os commits do PR
+          fetch-depth: 0
+          # Nao grava o GITHUB_TOKEN no .git/config apos o checkout (hardening)
+          persist-credentials: false
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
